@@ -1,0 +1,16 @@
+{
+  "qualifying_cuts": 501,
+  "reset_points_merged_for_cooldown": 1,
+  "target_reset_routes": 419,
+  "routes_with_eligible_resets": 341,
+  "gt_action_replay_exact_routes": 599,
+  "reset_routes": 341,
+  "rewritten_rows": 5984,
+  "full_routes": 258,
+  "rows": 18858,
+  "route_audit_required": true,
+  "cooldown_primitive_steps": 3,
+  "replay_drift_excluded_episodes": [
+    "3708"
+  ]
+}

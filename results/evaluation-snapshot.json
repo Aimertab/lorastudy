@@ -1,0 +1,269 @@
+{
+  "recorded_at": "2026-11-28T12:07:43+08:00",
+  "stage": "evaluate",
+  "completed_stages": [
+    "render",
+    "rewrite",
+    "train"
+  ],
+  "evaluations": {
+    "base": {
+      "episodes": 150,
+      "target": 150,
+      "sr": 0.6066666666666667,
+      "spl": 0.5678407671211213,
+      "ne": 4.757065409769615,
+      "oracle_sr": 0.7066666666666667,
+      "mean_episode_s": 40.17754959464694,
+      "episodes_eligible_for_reset": 0,
+      "episodes_with_reset": 0,
+      "total_resets": 0,
+      "decoded_decision_rate": 1.0,
+      "episodes_with_decodable_plan": 0,
+      "predicted_subgoal_advances": 0,
+      "blocked_completion_events": 0,
+      "outcomes": {
+        "model_stop": 139,
+        "step_limit": 11
+      }
+    },
+    "joint": {
+      "episodes": 150,
+      "target": 150,
+      "sr": 0.4,
+      "spl": 0.34791447976065526,
+      "ne": 7.186702817305923,
+      "oracle_sr": 0.5266666666666666,
+      "mean_episode_s": 107.7985565967237,
+      "episodes_eligible_for_reset": 14,
+      "episodes_with_reset": 8,
+      "total_resets": 9,
+      "decoded_decision_rate": 0.9994231323911162,
+      "episodes_with_decodable_plan": 150,
+      "predicted_subgoal_advances": 15,
+      "blocked_completion_events": 0,
+      "outcomes": {
+        "model_stop": 113,
+        "step_limit": 31,
+        "invalid_rewrite": 6
+      },
+      "trigger_diagnostics": {
+        "reference": "Val-Unseen sentence boundaries aligned to the GT replay",
+        "pairing": "ordinal",
+        "mean_automatic_triggers": 0.1,
+        "mean_gt_intermediate_nodes": 1.48,
+        "mean_gt_subgoals": 2.48,
+        "mean_position_error_m": 2.9444203301484517,
+        "median_position_error_m": 2.972954668216955,
+        "matched_triggers": 14,
+        "unmatched_auto": 1,
+        "unmatched_gt": 208
+      }
+    },
+    "mixed": {
+      "episodes": 150,
+      "target": 150,
+      "sr": 0.44,
+      "spl": 0.3988298489823755,
+      "ne": 6.57034601688385,
+      "oracle_sr": 0.5666666666666667,
+      "mean_episode_s": 68.59678227446352,
+      "episodes_eligible_for_reset": 0,
+      "episodes_with_reset": 0,
+      "total_resets": 0,
+      "decoded_decision_rate": 1.0,
+      "episodes_with_decodable_plan": 0,
+      "predicted_subgoal_advances": 0,
+      "blocked_completion_events": 0,
+      "outcomes": {
+        "model_stop": 120,
+        "step_limit": 30
+      }
+    },
+    "mixed_oracle": {
+      "episodes": 72,
+      "target": 150,
+      "sr": 0.4444444444444444,
+      "spl": 0.38406671576804524,
+      "ne": 7.149994885962871,
+      "oracle_sr": 0.5694444444444444,
+      "mean_episode_s": 69.30228949983656,
+      "episodes_eligible_for_reset": 33,
+      "episodes_with_reset": 19,
+      "total_resets": 21,
+      "decoded_decision_rate": 1.0,
+      "episodes_with_decodable_plan": 0,
+      "predicted_subgoal_advances": 0,
+      "blocked_completion_events": 0,
+      "outcomes": {
+        "model_stop": 57,
+        "step_limit": 15
+      }
+    },
+    "original": {
+      "episodes": 150,
+      "target": 150,
+      "sr": 0.4533333333333333,
+      "spl": 0.40470436256971193,
+      "ne": 6.6144944854577385,
+      "oracle_sr": 0.54,
+      "mean_episode_s": 62.15192762300993,
+      "episodes_eligible_for_reset": 0,
+      "episodes_with_reset": 0,
+      "total_resets": 0,
+      "decoded_decision_rate": 1.0,
+      "episodes_with_decodable_plan": 0,
+      "predicted_subgoal_advances": 0,
+      "blocked_completion_events": 0,
+      "outcomes": {
+        "model_stop": 126,
+        "step_limit": 24
+      }
+    },
+    "original_oracle": {
+      "episodes": 150,
+      "target": 150,
+      "sr": 0.38666666666666666,
+      "spl": 0.350089494629852,
+      "ne": 6.877932332356771,
+      "oracle_sr": 0.5466666666666666,
+      "mean_episode_s": 66.60023397669816,
+      "episodes_eligible_for_reset": 69,
+      "episodes_with_reset": 32,
+      "total_resets": 35,
+      "decoded_decision_rate": 1.0,
+      "episodes_with_decodable_plan": 0,
+      "predicted_subgoal_advances": 0,
+      "blocked_completion_events": 0,
+      "outcomes": {
+        "model_stop": 123,
+        "step_limit": 27
+      }
+    }
+  },
+  "preliminary": {
+    "episodes": 20,
+    "cohort": [
+      "729",
+      "257",
+      "1264",
+      "1758",
+      "1596",
+      "164",
+      "738",
+      "1179",
+      "419",
+      "20",
+      "1143",
+      "363",
+      "454",
+      "132",
+      "1327",
+      "960",
+      "1545",
+      "1678",
+      "786",
+      "205"
+    ],
+    "exploratory": true,
+    "summaries": {
+      "base": {
+        "episodes": 20,
+        "target": 20,
+        "sr": 0.8,
+        "spl": 0.760987535485698,
+        "ne": 2.421779398620129,
+        "oracle_sr": 0.85,
+        "mean_episode_s": 31.30764179136604,
+        "episodes_eligible_for_reset": 0,
+        "episodes_with_reset": 0,
+        "total_resets": 0,
+        "decoded_decision_rate": 1.0,
+        "episodes_with_decodable_plan": 0,
+        "predicted_subgoal_advances": 0,
+        "blocked_completion_events": 0,
+        "outcomes": {
+          "model_stop": 19,
+          "step_limit": 1
+        }
+      },
+      "original": {
+        "episodes": 20,
+        "target": 20,
+        "sr": 0.65,
+        "spl": 0.6164086110159726,
+        "ne": 4.259606429189444,
+        "oracle_sr": 0.7,
+        "mean_episode_s": 39.40041591697373,
+        "episodes_eligible_for_reset": 0,
+        "episodes_with_reset": 0,
+        "total_resets": 0,
+        "decoded_decision_rate": 1.0,
+        "episodes_with_decodable_plan": 0,
+        "predicted_subgoal_advances": 0,
+        "blocked_completion_events": 0,
+        "outcomes": {
+          "model_stop": 19,
+          "step_limit": 1
+        }
+      },
+      "mixed": {
+        "episodes": 20,
+        "target": 20,
+        "sr": 0.55,
+        "spl": 0.5323393208143105,
+        "ne": 3.781384513527155,
+        "oracle_sr": 0.8,
+        "mean_episode_s": 51.68992716195062,
+        "episodes_eligible_for_reset": 0,
+        "episodes_with_reset": 0,
+        "total_resets": 0,
+        "decoded_decision_rate": 1.0,
+        "episodes_with_decodable_plan": 0,
+        "predicted_subgoal_advances": 0,
+        "blocked_completion_events": 0,
+        "outcomes": {
+          "model_stop": 17,
+          "step_limit": 3
+        }
+      },
+      "joint": {
+        "episodes": 20,
+        "target": 20,
+        "sr": 0.55,
+        "spl": 0.5225993204666683,
+        "ne": 3.870503248460591,
+        "oracle_sr": 0.65,
+        "mean_episode_s": 81.4519655937329,
+        "episodes_eligible_for_reset": 1,
+        "episodes_with_reset": 1,
+        "total_resets": 2,
+        "decoded_decision_rate": 1.0,
+        "episodes_with_decodable_plan": 20,
+        "predicted_subgoal_advances": 2,
+        "blocked_completion_events": 0,
+        "outcomes": {
+          "model_stop": 17,
+          "step_limit": 3
+        },
+        "trigger_diagnostics": {
+          "reference": "Val-Unseen sentence boundaries aligned to the GT replay",
+          "pairing": "ordinal",
+          "mean_automatic_triggers": 0.1,
+          "mean_gt_intermediate_nodes": 1.35,
+          "mean_gt_subgoals": 2.35,
+          "mean_position_error_m": 1.8682080425502403,
+          "median_position_error_m": 1.8682080425502403,
+          "matched_triggers": 2,
+          "unmatched_auto": 0,
+          "unmatched_gt": 25
+        }
+      }
+    },
+    "joint_vs_mixed": {
+      "sr_delta": 0,
+      "spl_delta": -0.009740000347642053,
+      "ne_delta": 0.08911873493343592
+    }
+  }
+}

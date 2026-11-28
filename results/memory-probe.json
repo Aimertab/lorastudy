@@ -1,0 +1,22 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "total_gib": 47.529052734375,
+  "peak_allocated_gib": 20.65418767929077,
+  "peak_reserved_gib": 21.857421875,
+  "estimated_headroom_gib": 25.671630859375,
+  "process_peak_host_rss_gib": 6.145626068115234,
+  "examples": 4,
+  "effective_optimizer_steps": 1,
+  "microbatch": 1,
+  "accumulation": 4,
+  "trainable_parameters": 6815744,
+  "image_frames": 8,
+  "image_size": 384,
+  "gradient_checkpointing": true,
+  "prompt_and_label_tokens": [
+    541,
+    515,
+    449,
+    445
+  ]
+}

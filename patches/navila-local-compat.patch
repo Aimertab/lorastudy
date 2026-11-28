@@ -1,0 +1,129 @@
+diff --git a/llava/model/multimodal_encoder/builder.py b/llava/model/multimodal_encoder/builder.py
+index 4076e35..102f53a 100755
+--- a/llava/model/multimodal_encoder/builder.py
++++ b/llava/model/multimodal_encoder/builder.py
+@@ -21,8 +21,6 @@ import os
+ from transformers import AutoConfig, PretrainedConfig, PreTrainedModel
+ 
+ from .clip_encoder import CLIPVisionTower, CLIPVisionTowerS2
+-from .intern_encoder import InternVisionTower, InternVisionTowerS2
+-from .radio_encoder import RADIOVisionTower
+ from .siglip_encoder import SiglipVisionTower, SiglipVisionTowerS2
+ 
+ 
+@@ -41,12 +39,16 @@ def build_vision_tower(model_name_or_path: str, config: PretrainedConfig) -> Pre
+     use_s2 = getattr(config, "s2", False)
+ 
+     if "intern" in vision_tower_name.lower():
++        from .intern_encoder import InternVisionTower, InternVisionTowerS2
++
+         drop_path_rate = getattr(config, "drop_path_rate", 0.0)
+         if use_s2:
+             vision_tower = InternVisionTowerS2(model_name_or_path, config=config, drop_path_rate=drop_path_rate)
+         else:
+             vision_tower = InternVisionTower(model_name_or_path, config=config, drop_path_rate=drop_path_rate)
+     elif "radio" in vision_tower_name:
++        from .radio_encoder import RADIOVisionTower
++
+         vision_tower = RADIOVisionTower(model_name_or_path, config)
+     elif "clip" in vision_tower_name:
+         if use_s2:
+diff --git a/llava/model/multimodal_encoder/vision_encoder.py b/llava/model/multimodal_encoder/vision_encoder.py
+index 384fd6a..d3a001c 100755
+--- a/llava/model/multimodal_encoder/vision_encoder.py
++++ b/llava/model/multimodal_encoder/vision_encoder.py
+@@ -66,46 +66,45 @@ class VisionTower(nn.Module):
+         num_new_tokens = int((resolution // patch_size) ** 2)
+ 
+         old_embeddings = embeddings.position_embedding
+-        match interpolate_mode:
+-            case "linear":
+-                ## Step 1: Calculate the corresponding patch ID (pid) in the current resolution (M patches) based on the target resolution (N patches). Formula: pid = pid / N * M
+-                ## Step 2:  Obtain new embeddings by interpolating between the embeddings of the two nearest calculated patch IDs. Formula: new_embeds = (pid - floor(pid)) * embeds[ceil(pid)] + (ceil(pid) - pid) * embeds[floor(pid)]
+-                import torch
+-                import torch.nn as nn
+-
+-                if is_deepspeed_zero3_enabled():
+-                    import deepspeed
+-
+-                    with deepspeed.zero.GatheredParameters([old_embeddings.weight], modifier_rank=None):
+-                        old_num_tokens, old_embedding_dim = old_embeddings.weight.size()
+-                else:
++        if interpolate_mode == "linear":
++            ## Step 1: Calculate the corresponding patch ID (pid) in the current resolution (M patches) based on the target resolution (N patches). Formula: pid = pid / N * M
++            ## Step 2:  Obtain new embeddings by interpolating between the embeddings of the two nearest calculated patch IDs. Formula: new_embeds = (pid - floor(pid)) * embeds[ceil(pid)] + (ceil(pid) - pid) * embeds[floor(pid)]
++            import torch
++            import torch.nn as nn
++
++            if is_deepspeed_zero3_enabled():
++                import deepspeed
++
++                with deepspeed.zero.GatheredParameters([old_embeddings.weight], modifier_rank=None):
+                     old_num_tokens, old_embedding_dim = old_embeddings.weight.size()
+-                new_embeddings = nn.Embedding(
+-                    num_new_tokens,
+-                    old_embedding_dim,
+-                    dtype=old_embeddings.weight.dtype,
+-                    device=old_embeddings.weight.device,
+-                )
+-                mapped_indices = (
+-                    torch.arange(num_new_tokens).to(old_embeddings.weight.device)
+-                    / (num_new_tokens - 1)
+-                    * (old_num_tokens - 1)
+-                )
+-                floor_indices = torch.clamp(mapped_indices.floor().long(), min=0, max=old_num_tokens - 1)
+-                ceil_indices = torch.clamp(mapped_indices.ceil().long(), min=0, max=old_num_tokens - 1)
+-                if is_deepspeed_zero3_enabled():
+-                    params = [old_embeddings.weight, new_embeddings.weight]
+-                    with deepspeed.zero.GatheredParameters(params, modifier_rank=0):
+-                        interpolated_embeds = (mapped_indices - floor_indices)[:, None] * old_embeddings.weight.data[
+-                            ceil_indices, :
+-                        ] + (ceil_indices - mapped_indices)[:, None] * old_embeddings.weight.data[floor_indices, :]
+-                else:
++            else:
++                old_num_tokens, old_embedding_dim = old_embeddings.weight.size()
++            new_embeddings = nn.Embedding(
++                num_new_tokens,
++                old_embedding_dim,
++                dtype=old_embeddings.weight.dtype,
++                device=old_embeddings.weight.device,
++            )
++            mapped_indices = (
++                torch.arange(num_new_tokens).to(old_embeddings.weight.device)
++                / (num_new_tokens - 1)
++                * (old_num_tokens - 1)
++            )
++            floor_indices = torch.clamp(mapped_indices.floor().long(), min=0, max=old_num_tokens - 1)
++            ceil_indices = torch.clamp(mapped_indices.ceil().long(), min=0, max=old_num_tokens - 1)
++            if is_deepspeed_zero3_enabled():
++                params = [old_embeddings.weight, new_embeddings.weight]
++                with deepspeed.zero.GatheredParameters(params, modifier_rank=0):
+                     interpolated_embeds = (mapped_indices - floor_indices)[:, None] * old_embeddings.weight.data[
+                         ceil_indices, :
+                     ] + (ceil_indices - mapped_indices)[:, None] * old_embeddings.weight.data[floor_indices, :]
+-                new_embeddings.weight.data = interpolated_embeds
+-            case _:
+-                raise NotImplementedError
++            else:
++                interpolated_embeds = (mapped_indices - floor_indices)[:, None] * old_embeddings.weight.data[
++                    ceil_indices, :
++                ] + (ceil_indices - mapped_indices)[:, None] * old_embeddings.weight.data[floor_indices, :]
++            new_embeddings.weight.data = interpolated_embeds
++        else:
++            raise NotImplementedError
+ 
+         if hasattr(old_embeddings, "_hf_hook"):
+             hook = old_embeddings._hf_hook
+diff --git a/llava/train/utils.py b/llava/train/utils.py
+index 9dad538..16840ab 100755
+--- a/llava/train/utils.py
++++ b/llava/train/utils.py
+@@ -14,6 +14,8 @@
+ #
+ # SPDX-License-Identifier: Apache-2.0
+ 
++from __future__ import annotations
++
+ import copy
+ import os
+ import pathlib

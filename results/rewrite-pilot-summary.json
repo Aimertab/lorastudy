@@ -1,0 +1,42 @@
+{
+  "trajectories": 24,
+  "scene_count": 21,
+  "annotated_boundaries": 48,
+  "rendered_boundaries": 38,
+  "auto_accepted": 25,
+  "auto_rejected": 13,
+  "spot_check_excluded": 4,
+  "retained_for_review": 21,
+  "routes_with_accepted_rewrites": 15,
+  "gt_successful": 24,
+  "gt_max_replay_drift_m": 1.1920928955078125e-07,
+  "gt_start_action_counts": {
+    "turn_left": 5,
+    "turn_right": 6,
+    "move_forward": 27
+  },
+  "excluded_boundary_reasons": {
+    "与已保留边界对齐到同一步": 4,
+    "落在起点或末尾": 6
+  },
+  "last_rejection_reasons": {
+    "missing final explicit stop": 1,
+    "visual/semantic audit: opening landmark or its direction is unsupported by the first image": 7,
+    "the initial movement is repeated": 2,
+    "forbidden phrase: continue": 1,
+    "forbidden phrase: then": 1,
+    "forbidden phrase: there": 1
+  },
+  "native_coverage": {
+    "qualifying_cuts": 21,
+    "reset_routes": 15,
+    "rewritten_rows": 172,
+    "full_routes": 9,
+    "rows": 662
+  },
+  "identical_sentence_deduplication": 2,
+  "native_loader_rows": {
+    "original": 48,
+    "mixed": 69
+  }
+}
